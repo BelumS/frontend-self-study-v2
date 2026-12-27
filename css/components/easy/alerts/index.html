@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alerts</title>
+    <style>
+        :root {
+            --color-primary: hsl(210 100% 30%);
+            --color-primary-bg: hsl(210 80% 70% / 0.3);
+
+            --color-secondary: hsl(0 0% 20%);
+            --color-secondary-bg: hsl(0 0% 40% / 0.3);
+
+            --color-success: hsl(140 100% 20%);
+            --color-success-bg: hsl(140 100% 30% / 0.3);
+
+            --color-danger: hsl(0 100% 30%);
+            --color-danger-bg: hsl(0 100% 50% / 0.3);
+
+            --color-warning: hsl(60 100% 20%);
+            --color-warning-bg: hsl(60 100% 40% / 0.4);
+
+            --color-info: hsl(180 100% 20%);
+            --color-info-bg: hsl(180 100% 50% / 0.4);
+
+            --color-light: hsl(0 0% 25%);
+            --color-light-bg: hsl(0 0% 100%);
+
+            --color-dark: hsl(0 0% 0%);
+            --color-dark-bg: hsl(0 0% 30% / 0.5);
+
+            --color-debug: hsl(30 100% 50% / 0.3);
+        }
+
+        *,
+        *::after,
+        *::before {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            height: 100%;
+        }
+
+        body {
+            background-color: hsl(0 50% 90%);
+            min-height: 100vh;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+                "Helvetica Neue", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji",
+                "Segoe UI Symbol";
+            font-size: 1rem;
+            font-weight: 500;
+            line-height: 1.5;
+            text-align: left;
+        }
+
+        .container {
+            display: flex;
+            flex-direction: column;
+            flex-flow: column nowrap;
+            place-content: center;
+            place-items: center;
+            gap: 12px;
+            margin-top: 10px;
+        }
+
+        .alert {
+            padding: 15px;
+            border-radius: 5px;
+            width: 40vw;
+            font-size: 16px;
+            text-align: left;
+        }
+
+        .alert__primary {
+            color: var(--color-primary);
+            background-color: var(--color-primary-bg);
+            border: 1px solid hsl(240 80% 70% / 0.1);
+        }
+
+
+        .alert__secondary {
+            background-color: var(--color-secondary-bg);
+            color: var(--color-secondary);
+        }
+
+        .alert__success {
+            background-color: var(--color-success-bg);
+            color: var(--color-success);
+        }
+
+        .alert__danger {
+            background-color: var(--color-danger-bg);
+            color: var(--color-danger);
+        }
+
+        .alert__warning {
+            background-color: var(--color-warning-bg);
+            color: var(--color-warning);
+        }
+
+        .alert__info {
+            background-color: var(--color-info-bg);
+            color: var(--color-info);
+        }
+
+        .alert__light {
+            background-color: var(--color-light-bg);
+            color: var(--color-light);
+        }
+
+        .alert__dark {
+            background-color: var(--color-dark-bg);
+            color: var(--color-dark);
+        }
+    </style>
+</head>
+
+<body>
+    <main class="container">
+        <div class="alert alert__primary" role="alert">A simple primary alert--check it out!</div>
+        <div class="alert alert__secondary" role="alert"></div>
+        <div class="alert alert__success" role="alert"></div>
+        <div class="alert alert__danger" role="alert"></div>
+        <div class="alert alert__warning" role="alert"></div>
+        <div class="alert alert__info" role="alert"></div>
+        <div class="alert alert__light" role="alert"></div>
+        <div class="alert alert__dark" role="alert"></div>
+    </main>
+    
+    <script>
+        const setAlertText = (theme) => `A simple ${theme} alert--check it out!`;
+        const alerts = document.querySelectorAll(".alert");
+
+        alerts[1].textContent = setAlertText("secondary");
+        alerts[2].textContent = setAlertText("success");
+        alerts[3].textContent = setAlertText("danger");
+        alerts[4].textContent = setAlertText("warning");
+        alerts[5].textContent = setAlertText("info");
+        alerts[6].textContent = setAlertText("light");
+        alerts[7].textContent = setAlertText("dark");
+    </script>
+</body>
+
+</html>
