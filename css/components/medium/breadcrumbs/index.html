@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Breadcrumb - Home</title>
+    <style>
+        :root {
+            --color-debug: hsl(30 100% 50% / 0.3);
+        }
+
+        *,
+        *::after,
+        *::before {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            height: 100%;
+        }
+
+        body {
+            background-color: hsl(0 50% 90%);
+            min-height: 100vh;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+                "Helvetica Neue", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji",
+                "Segoe UI Symbol";
+            font-size: 1rem;
+            font-weight: 500;
+            line-height: 1.5;
+            text-align: left;
+        }
+
+        .container {
+            margin: 0 auto;
+        }
+
+        nav.bread-crumbs {
+            & > ul.list {
+                display: flex;
+                flex-direction: row;
+                flex-flow: row nowrap;
+                place-content: center;
+                place-items: center;
+                gap: 5px;
+                margin-top: 10px;
+                list-style-type: none;
+                list-style: none;
+
+                & > li.list__item {
+                    & > a.link {
+                        font-size: 16px;
+                        font-weight: bold;
+                        text-decoration: none;
+                        transition: all 200ms;
+
+                        &:is(:link, :visited) {
+                            text-decoration: underline;
+                            color: blue;
+                        }
+
+                        &:hover {
+                            color: green;
+                            text-decoration: none;
+                        }
+
+                        &:target {
+                            color: gray;
+                        }
+                    }
+                }
+
+                & > li.list__item--divider::before {
+                    display: inline;
+                    content: "/";
+                    margin: 0;
+                    padding: 0;
+                    color: gray;
+                    font-weight: bold;
+                }
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <main class="container">
+        <nav class="bread-crumbs">
+            <ul class="list" role="list">
+                <li class="list__item">
+                    <a id="home" href="#home" class="link">Home</a>
+                </li>
+                <li id="library" class="list__item list__item--divider">
+                    <a href="#library" class="link">Library</a>
+                </li>
+                <li id="data" class="list__item list__item--divider">
+                    <a href="#data" class="link">Data</a>
+                </li>
+            </ul>
+        </nav>
+    </main>
+
+    <script>
+        const setAlertText = (theme) => `A simple ${theme} alert--check it out!`;
+        const alerts = document.querySelectorAll(".alert");
+    </script>
+</body>
+
+</html>
