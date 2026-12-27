@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="./style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pen</title>
+    <style>
+        :root {
+            --color-white: hsl(0 0% 100%);
+            --color-black: hsl(0 0% 0%);
+            --color-primary-bg: hsl(240 100% 60%);
+            --color-secondary-bg: hsl(0 0% 35%);
+            --color-success-bg: hsl(140 100% 25%);
+            --color-danger-bg: hsl(0 100% 45%);
+            --color-warning-bg: hsl(40 100% 50%);
+            --color-info-bg: hsl(180 100% 36%);
+            --color-light: hsl(0 0% 90% / 0.8);
+            --color-light-outline: hsl(0 0% 80% / 0.8);
+            --color-light-bg: hsl(0 0% 100%);
+            --color-dark-bg: hsl(0 0% 0%);
+        }
+
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            height: 100%;
+            background: 50% 50% no-repeat;
+        }
+
+        body {
+            max-width: 800px;
+            background-color: hsl(0 50% 95%);
+            min-height: 100vh;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+                "Helvetica Neue", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji",
+                "Segoe UI Symbol";
+            font-size: 1rem;
+            font-weight: 600;
+            line-height: 1.5;
+            text-align: left;
+        }
+
+        .container {
+            display: flex;
+            place-items: center;
+            place-content: center;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .btn {
+            display: inline-block;
+            border: none;
+            outline: none;
+            padding: 7px 10px;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 200ms;
+
+            &:hover {
+                box-shadow: 1px 5px 10px hsl(0 50% 0% / 0.6);
+            }
+
+            &:active {
+                translate: 0 3px;
+            }
+        }
+
+        .btn__primary {
+            background-color: hsl(240 100% 60%);
+            color: var(--color-white);
+            border: 1px solid hsl(240 100% 40% / 0.8);
+
+            &:hover {
+                background-color: var(--color-white);
+                color: hsl(240 100% 60%);
+            }
+
+            &::after {
+                content: "";
+                display: inline-block;
+                background-color: blue;
+                z-index: -1;
+            }
+        }
+
+        .btn__secondary {
+            background-color: hsl(0 0% 35%);
+            color: var(--color-white);
+            border: 1px solid hsl(0 0% 35% / 0.5);
+
+            &:hover {
+                background-color: var(--color-white);
+                color: hsl(0 0% 35%);
+            }
+        }
+
+        .btn__success {
+            background-color: hsl(140 100% 25%);
+            color: var(--color-white);
+            border: 1px solid hsl(140 100% 25% / 0.5);
+
+            &:hover {
+                background-color: var(--color-white);
+                color: hsl(140 100% 35%);
+            }
+        }
+
+        .btn__danger {
+            background-color: var(--color-danger-bg);
+            color: var(--color-white);
+            border: 1px solid hsl(0 100% 45% / 0.5);
+
+            &:hover {
+                background-color: var(--color-white);
+                color: var(--color-danger-bg);
+            }
+        }
+
+        .btn__warning {
+            background-color: var(--color-warning-bg);
+            color: var(--color-white);
+            border: 1px solid hsl(80 100% 45% / 0.5);
+
+            &:hover {
+                background-color: var(--color-white);
+                color: var(--color-warning-bg);
+            }
+        }
+
+        .btn__info {
+            background-color: var(--color-info-bg);
+            color: var(--color-white);
+            border: 1px solid hsl(180 100% 45% / 0.5);
+
+            &:hover {
+                background-color: var(--color-white);
+                color: var(--color-info-bg);
+            }
+        }
+
+        .btn__light {
+            background-color: var(--color-light-bg);
+            color: var(--color-black);
+            border: 1px solid hsl(0 0% 0% / 0.5);
+
+            &:hover {
+                background-color: var(--color-white);
+                color: var(--color-black-bg);
+            }
+        }
+
+        .btn__dark {
+            background-color: var(--color-dark-bg);
+            color: var(--color-white);
+            border: 1px solid hsl(0 0% 0% / 0.5);
+
+            &:hover {
+                background-color: var(--color-black);
+                color: var(--color-light-bg);
+            }
+        }
+
+        .btn__link {
+            text-decoration: underline;
+            background-color: transparent;
+            color: var(--color-primary-bg);
+
+            &:hover {
+                box-shadow: none;
+                text-shadow: 1px 2px 3px hsl(0 0% 0% / 0.5);
+            }
+
+            &:active {
+                color: purple;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <main class="container">
+        <button class="btn btn--primary" type="button">Primary</button>
+    </main>
+</body>
+
+</html>
