@@ -4,6 +4,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css"
+        integrity="sha512-QeR2VH+lsBE5LSAe1Q5EnTBbe7XTBubt8dG93Y7gidSgdMCr8nVqKcfKAMyN96SV8KDbZVTDXChatu5G2KQGzg=="
+        crossorigin="anonymous" referrerpolicy="no-referrer">
     <title>Cards</title>
     <style>
         *,
@@ -19,10 +22,11 @@
         }
 
         body {
-            font-family:'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+            font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
             background-color: hsl(0 0% 90%);
             padding: 10px;
             box-sizing: border-box;
+            width: 100%;
         }
 
         .container {
@@ -30,9 +34,13 @@
             flex-flow: column nowrap;
             place-items: center;
             place-content: center;
+            gap: 50px;
+            width: max-content;
+            height: max-content;
+            border: 1px solid red;
         }
 
-        .card--simple {
+        .card__simple {
             display: flex;
             flex-direction: column;
             justify-content: start;
@@ -42,7 +50,7 @@
             box-shadow: 0 3px 5px 1px hsl(0 0% 0% / 0.5);
             overflow: hidden;
 
-            & > .card__header {
+            &>.card__header {
                 width: max-content;
                 height: max-content;
 
@@ -58,7 +66,7 @@
                 }
             }
 
-            & > .card__body {
+            &>.card__body {
                 max-width: 300px;
                 width: max-content;
                 height: max-content;
@@ -105,7 +113,87 @@
                     }
 
                     &:active {
-                        translate: 0 2px;   
+                        translate: 0 2px;
+                    }
+                }
+            }
+        }
+
+        .card__medium {
+            display: flex;
+            flex-flow: row nowrap;
+            width: 600px;
+            max-width: 100%;
+            height: max-content;
+            background-color: hsl(0 0% 95%);
+            border-radius: 2px;
+            border: 1px solid hsla(0, 0%, 50%, 0.3);
+            box-shadow: 0 3px 5px 1px hsl(0 0% 0% / 0.5);
+            overflow: hidden;
+
+            &>.card__medium--left {
+                width: 200px;
+
+                .card__medium__img {
+                    display: block;
+                    object-fit: cover;
+                    max-width: 100%;
+                    max-height: 100%;
+                    width: 100%;
+                    max-width: 100%;
+                    height: 325px;
+                    aspect-ratio: 1/1;
+                    border-right: 1px solid hsl(0 0% 70% / 0.8);
+                    filter: brightness(95%);
+
+                }
+            }
+
+            &>.card__medium--right {
+                align-self: flex-start;
+                display: flex;
+                flex-direction: column;
+                flex-wrap: nowrap;
+                gap: 20px;
+                width: 400px;
+                height: 100%;
+                color: hsl(0, 0%, 30%);
+                padding: 10px 25px;
+
+                .card__medium__title-box {
+                    margin-top: 30px;
+
+                    .card__medium__title {
+                        font-size: 20px;
+                        font-weight: 800;
+                    }
+
+                    .card__medium__date-box {
+                        margin-left: -2px;
+                        color: hsl(0, 0%, 50%);
+                        font-size: 14px;
+                    }
+                }
+
+                .card__medium__text {
+                    margin-top: 15px;
+                    text-wrap: wrap;
+                }
+
+                .card__medium__link {
+                    display: inline-block;
+                    width: max-content;
+                    outline: none;
+                    text-decoration: none;
+                    transition: all 200ms;
+                    border-bottom: 2px solid transparent;
+
+                    &:link:is(:hover, :active) {
+                        border-bottom: 2px solid blue;
+                    }
+
+                    &:visited:is(:hover, :active) {
+                        border-bottom: 2px solid purple;
                     }
                 }
             }
@@ -115,7 +203,7 @@
 
 <body>
     <main class="container">
-        <aside class="card card--simple">
+        <aside class="card__simple">
             <header class="card__header">
                 <img src="/public/assets/images/sm-img-white.png" alt="Image" class="card__img">
             </header>
@@ -124,6 +212,26 @@
                 <p class="card__text">some quick example text to build on the card title and make up the build of the
                     card's content</p>
                 <button class="card__button">Click me</button>
+            </section>
+        </aside>
+
+        <aside class="card__medium">
+            <header class="card__medium--left">
+                <img src="/public/assets/images/md-img-white.jpg" alt="Image" class="card__medium__img">
+            </header>
+
+            <section class="card__medium--right">
+                <div class="card__medium__title-box">
+                    <h3 class="card__medium__title">Best Books about Photography</h3>
+                    <div class="card__medium__date-box">
+                        <i class="card__medium--icon fa-solid fa-clock"></i>
+                        <span class="card__medium--date">May 10th, 2026</span>
+                    </div>
+                </div>
+                <p class="card__medium__text">Some quick example text to build on the card title and make up the build
+                    of the card's content. This is a wider card than the other, so i need to write more words.</p>
+
+                <a href="#" class="card__medium__link">Read More &rarr;</a>
             </section>
         </aside>
     </main>
