@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cards</title>
+    <style>
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: inherit;
+        }
+
+        * {
+            font: inherit;
+        }
+
+        body {
+            font-family:'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+            background-color: hsl(0 0% 90%);
+            padding: 10px;
+            box-sizing: border-box;
+        }
+
+        .container {
+            display: flex;
+            flex-flow: column nowrap;
+            place-items: center;
+            place-content: center;
+        }
+
+        .card--simple {
+            display: flex;
+            flex-direction: column;
+            justify-content: start;
+            align-items: start;
+            border-radius: 10px;
+            border: 1px solid hsla(0, 0%, 50%, 0.3);
+            box-shadow: 0 3px 5px 1px hsl(0 0% 0% / 0.5);
+            overflow: hidden;
+
+            & > .card__header {
+                width: max-content;
+                height: max-content;
+
+                .card__img {
+                    display: block;
+                    object-fit: cover;
+                    max-width: 100%;
+                    max-height: 100%;
+                    width: 300px;
+                    height: 200px;
+                    aspect-ratio: 1/1;
+                    border-bottom: 1px solid hsl(0 0% 90% / 0.5);
+                }
+            }
+
+            & > .card__body {
+                max-width: 300px;
+                width: max-content;
+                height: max-content;
+                background-color: hsl(0 0% 100%);
+                padding: 20px 15px;
+                color: hsl(0, 0%, 30%);
+                display: flex;
+                flex-flow: column wrap;
+                justify-content: start;
+                gap: 12px;
+
+                .card__title {
+                    font-size: 20px;
+                    font-weight: 700;
+                }
+
+                .card__text {
+                    text-align: left;
+
+                    &::first-letter {
+                        text-transform: capitalize;
+                    }
+                }
+
+                .card__button {
+                    display: inline-block;
+                    text-align: left;
+                    font-size: 15px;
+                    background-color: hsl(240 100% 50%);
+                    color: white;
+                    border: 1px solid hsl(240 100% 50% / 0.4);
+                    border-radius: 7px;
+                    outline: none;
+                    align-self: flex-start;
+                    padding: 10px 13px;
+                    width: max-content;
+                    height: max-content;
+                    cursor: pointer;
+                    transition: all 200ms;
+
+                    &:is(:hover, :active, :focus) {
+                        background-color: transparent;
+                        color: hsl(240 100% 50%);
+                    }
+
+                    &:active {
+                        translate: 0 2px;   
+                    }
+                }
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <main class="container">
+        <aside class="card card--simple">
+            <header class="card__header">
+                <img src="/public/assets/images/sm-img-white.png" alt="Image" class="card__img">
+            </header>
+            <section class="card__body">
+                <h3 class="card__title">Card Title</h3>
+                <p class="card__text">some quick example text to build on the card title and make up the build of the
+                    card's content</p>
+                <button class="card__button">Click me</button>
+            </section>
+        </aside>
+    </main>
+</body>
+
+</html>
