@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>List Group</title>
+    <style>
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: inherit;
+        }
+
+        * {
+            font: inherit;
+        }
+
+        body {
+            font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+            background-color: hsl(0 0% 90%);
+            padding: 10px;
+            box-sizing: border-box;
+            width: 100%;
+        }
+
+        .container {
+            margin: 0 auto;
+            width: 300px;
+            height: max-content;
+        }
+
+        .list {
+            display: flex;
+            flex-flow: column nowrap;
+            gap: 0;
+            justify-content: flex-start;
+            align-items: flex-start;
+            background-color: hsl(0, 0%, 97%);
+            list-style: none;
+            list-style-type: none;
+            border: 1px solid hsl(0 0% 50% / 0.5);
+            border-radius: 3px;
+            overflow: hidden;
+            color: hsl(0, 0%, 25%);
+
+            & > .list__item {
+                padding: 10px 15px;
+                width: 100%;
+                
+                &:not(:last-child) {
+                    border-bottom: 1px solid hsl(0 0% 50% / 0.5);
+                }
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <main class="container">
+        <ul class="list" role="list">
+            <li class="list__item">An item</li>
+            <li class="list__item">A second item</li>
+            <li class="list__item">An third item</li>
+            <li class="list__item">An fourth item</li>
+            <li class="list__item">And a fifth one</li>
+        </ul>
+    </main>
+</body>
+
+</html>
