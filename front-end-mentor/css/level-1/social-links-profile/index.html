@@ -42,7 +42,7 @@
     body {
       font-family: 'Inter', sans-serif;
       box-sizing: border-box;
-      max-width: var(--bp-mobile);
+      min-height: 100vh;
       background-color: var(--color-primary-dark);
       display: grid;
       place-items: center;
@@ -55,6 +55,7 @@
     }
 
     .card {
+      max-width: var(--bp-mobile);
       background-color: var(--color-primary-neutral);
       border-radius: 10px;
       display: flex;
@@ -120,6 +121,12 @@
         background-color: var(--color-primary-light);
         border-radius: 7px;
         text-align: center;
+        transition: all 200ms;
+
+        &:hover {
+          background-color: var(--color-accent-neutral);
+          cursor: pointer;
+        }
 
         .card__link {
           text-decoration: none;
@@ -127,6 +134,16 @@
           font-size: 13.5px;
           color: var(--color-neutral-light);
         }
+
+        &:hover .card__link {
+          color: var(--color-primary-dark);
+        }
+      }
+    }
+
+    @media only screen and (min-width: 600px) {
+      .card {
+        max-width: var(--bp-desktop);
       }
     }
   </style>
