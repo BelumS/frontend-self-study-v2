@@ -155,3 +155,10 @@ vite.config.ts.timestamp-*
 .nx/cache
 .nx/workspace-data
 .nx/migrate-runs
+
+# FEM
+style-guide.md
+README-template.md
+README.md
+preview.jpg
+**/design
