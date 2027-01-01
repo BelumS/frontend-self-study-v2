@@ -1,0 +1,133 @@
+:root {
+    --full-width: 100%;
+    --full-height: 100%;
+    --full-width-vw: 100vw;
+    --full-height-vh: 100vh;
+    --font-size-xxs: 0.625rem; /*10px*/
+    --font-size-xs: 0.75rem; /*12px*/
+    --font-size-sm: 0.875rem; /*14px*/
+    --font-size-md: 0.9375rem; /*15px*/
+    --font-size-default: 1rem; /*16px*/
+    --font-size-lg: 1.125rem; /*18px*/
+    --font-size-xl: 1.25rem; /*20px*/
+    --font-size-xxl: 1.5rem; /*24px*/
+    --font-size-3xl: 2.652rem; /*42*/
+}
+
+body {
+    font-family: 'Lato' sans-serif;
+    min-height: var(--full-height-vh);
+}
+
+h2,
+h3,
+p {
+    margin-bottom: 1em;
+}
+
+button {
+    border: none;
+    outline: none;
+    outline-color: transparent;
+}
+
+img {
+    display: block;
+    object-fit: cover;
+    max-height: 100%;
+    max-width: 100%;
+}
+
+video {
+    width: 100%;
+    aspect-ratio: 16/9;
+}
+
+header,
+section {
+    padding: 4rem 0;
+}
+
+.container {
+    padding: 0 1rem;
+}
+
+/* UTILS */
+.u-center-text { text-align: center !important; }
+
+.u-mb {
+    &-sm { margin-bottom: 15px !important;}
+    &-md { margin-bottom: 40px !important;}
+    &-lg { margin-bottom: 80px !important;}
+    &-xl { margin-bottom: 100px !important;}
+}
+
+.u-mt {
+   &-sm { margin-top: 15px !important;}
+   &-md { margin-top: 40px !important;}
+   &-lg { margin-top: 80px !important;}
+   &-xl { margin-top: 100px !important;}
+}
+
+/* ALIGNMENTS */
+.u-full-box {
+  width: var(--full-width);
+  height: var(--full-height);
+}
+
+.u-viewport-box {
+  width: var(--full-width-vw);
+  height: var(--full-height-vh);
+}
+
+.u-inherited-box {
+  width: inherit;
+  height: inherit;
+}
+
+.u-margin-center-h {
+  margin: 0 auto;
+}
+
+.u-margin-center-v {
+  margin: auto 0;
+}
+
+.u-flex-center {
+  display: flex;
+  flex-direction: row;
+  place-items: center;
+  place-content: center;
+}
+
+.u-flex-center-column {
+  display: flex;
+  flex-direction: column;
+  place-items: center;
+  place-content: center;
+}
+
+.u-grid-center {
+  display: grid;
+  place-items: center;
+  place-content: center;
+}
+
+/* ANIMATIONS */
+.u-form-control-reset {
+  border: none;
+  outline: none;
+  outline-color: transparent;
+}
+
+.u-transition { transition: all 200ms !important; }
+
+.u-hide { 
+    opacity: 0;
+    visibility: hidden;
+ }
+
+ .u-show { 
+    opacity: 1;
+    visibility: visible;
+ }

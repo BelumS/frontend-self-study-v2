@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+        <link href="https://fonts.googleapis.com/css?family=Lato:100,300,400,700,900" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha512-QeR2VH+lsBE5LSAe1Q5EnTBbe7XTBubt8dG93Y7gidSgdMCr8nVqKcfKAMyN96SV8KDbZVTDXChatu5G2KQGzg==" crossorigin="anonymous" referrerpolicy="no-referrer">
+    <link rel="stylesheet" href="../../../global.css">
+    <link rel="stylesheet" href="../../../reset.css">
+    <style>
+        body {
+            background-color: whitesmoke;
+            max-width: 1100px;
+        }
+
+        .cards {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            max-width: inherit;
+            margin-inline: auto;
+            padding-top: 10px;
+            gap: 50px;
+        }
+
+        .card {
+            color: hsl(0 0% 30% / 0.8);
+            background-color: hsl(0 0% 90% / 0.3);
+            max-width: 300px;
+            padding: 20px;
+            border-radius: 3px;
+            box-shadow: 0 2px 7px 1px hsl(0 0% 0% / 0.5);
+            display: flex;
+            flex-flow: column nowrap;
+            justify-content: center;
+            align-items: center;
+            gap: 25px;
+            cursor: pointer;
+            transition: all 200ms;
+
+            &:hover {
+                translate: 0 -4px;
+            }
+
+            .card__icon {
+                color: green;
+                font-size: 50px;
+            }
+            
+            .card__title {
+                margin-bottom: 0;
+                text-transform: uppercase;
+                font-size: 17px;
+                text-align: center;
+            }
+            
+            .card__text {
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body class="container">
+    <main class="cards">
+        <section class="card ">
+            <i class="card__icon fa-solid fa-globe"></i>
+            <h3 class="card__title">Explore the World</h3>
+            <p class="card__text">Lorem ipsum dolor sit, amet consectetur adipisicing elit. Rem ullam fuga sed.</p>
+        </section>
+
+                <section class="card ">
+            <i class="card__icon fa-solid fa-map"></i>
+            <h3 class="card__title">Explore the World</h3>
+            <p class="card__text">Lorem ipsum dolor sit, amet consectetur adipisicing elit. Rem ullam fuga sed.</p>
+        </section>
+
+                <section class="card ">
+            <i class="card__icon fa-solid fa-heart"></i>
+            <h3 class="card__title">Explore the World</h3>
+            <p class="card__text">Lorem ipsum dolor sit, amet consectetur adipisicing elit. Rem ullam fuga sed.</p>
+        </section>
+
+                <section class="card ">
+            <i class="card__icon fa-solid fa-compass"></i>
+            <h3 class="card__title">Explore the World</h3>
+            <p class="card__text">Lorem ipsum dolor sit, amet consectetur adipisicing elit. Rem ullam fuga sed.</p>
+        </section>
+    </main>
+</body>
+
+</html>
